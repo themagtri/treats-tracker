@@ -22,10 +22,14 @@
 
   /* hero */
   .hero{position:relative;margin:0 -16px;color:#fff;overflow:hidden}
-  .hero svg{display:block;width:100%;height:auto}
-  .hero-text{position:absolute;inset:18px 0 auto 0;padding:0 18px;text-align:right;color:#0f3d2e}
-  .hero h1{margin:0;font-size:26px;letter-spacing:.2px}
-  .hero p{margin:4px 0 0;font-size:14px;font-weight:600}
+  .hero{height:250px;background:#1b2430}
+  .hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 45%,rgba(0,0,0,.35) 100%)}
+  .credit{position:absolute;bottom:6px;left:10px;font-size:10px;color:rgba(255,255,255,.75);text-decoration:none}
+  .hero-text{position:absolute;inset:18px 0 auto 0;padding:0 18px;text-align:right;color:#fff}
+  .hero h1{margin:0;font-size:26px;letter-spacing:.2px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .hero p{margin:4px 0 0;font-size:14px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .what{font-size:12px;color:var(--muted);margin-top:4px;min-height:16px}
 
   .week{display:flex;justify-content:space-between;align-items:center;
     margin:14px 0 12px;font-size:14px;color:var(--muted)}
@@ -48,6 +52,7 @@
     padding:4px 6px;border-radius:8px;cursor:pointer}
   .undo[hidden]{display:none}
 
+  .card.wide{grid-column:1/-1;border-style:dashed}
   .card.done{filter:grayscale(1);opacity:.6;border-color:var(--done);box-shadow:none}
   .card.done .left{color:var(--ink)}
   .card.done .tap{cursor:default}
@@ -67,35 +72,13 @@
 <div class="wrap">
 
   <header class="hero" aria-label="רוכב אופניים בהרים">
-    <svg viewBox="0 0 400 260" role="img" aria-hidden="true">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#ffd9a0"/><stop offset=".5" stop-color="#ffbf73"/><stop offset="1" stop-color="#ff9a5a"/>
-        </linearGradient>
-      </defs>
-      <rect width="400" height="260" fill="url(#sky)"/>
-      <g transform="translate(0 50)">
-      <circle cx="300" cy="92" r="34" fill="#fff4d6" opacity=".95"/>
-      <path d="M0 150 L60 95 L110 130 L170 70 L235 128 L290 88 L350 132 L400 104 L400 210 L0 210Z" fill="#5f8a6f" opacity=".55"/>
-      <path d="M0 170 L70 128 L140 160 L210 118 L280 158 L340 130 L400 150 L400 210 L0 210Z" fill="#2f6b4f"/>
-      <path d="M0 198 C80 170 150 168 230 176 S360 186 400 170 L400 210 L0 210Z" fill="#0f3d2e"/>
-      <!-- rider -->
-      <g transform="translate(40 116)" stroke="#0b1f17" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <circle cx="0" cy="44" r="20" stroke-width="5"/>
-        <circle cx="70" cy="44" r="20" stroke-width="5"/>
-        <path d="M0 44 L26 44 L52 14 L20 14 Z M26 44 L16 8 M52 14 L70 44 M50 6 L58 6" stroke-width="4"/>
-        <path d="M10 8 L22 8" stroke-width="4"/>
-        <path d="M20 4 L40 -22 L56 0" stroke="#e8432e" stroke-width="7"/>
-        <path d="M40 -22 L34 12 L26 44" stroke="#1d3557" stroke-width="6"/>
-        <circle cx="47" cy="-30" r="7" fill="#f3c9a3" stroke="none"/>
-        <path d="M39 -33 Q47 -44 57 -33 Z" fill="#e8432e" stroke="none"/>
-      </g>
-      </g>
-    </svg>
+    <img src="https://images.unsplash.com/photo-1604748954134-457791b2ce9b?w=1000&q=75&auto=format&fit=crop" alt="" loading="eager">
+    <div class="shade"></div>
     <div class="hero-text">
       <h1>מכסת הפינוקים השבועית</h1>
       <p>נהנים, אבל עם ראש של רוכב 🚵</p>
     </div>
+    <a class="credit" href="https://unsplash.com/photos/mWPdKMZPEpU" target="_blank" rel="noopener">צילום: Nathanaël Desmeules / Unsplash</a>
   </header>
 
   <div class="week">
@@ -125,6 +108,7 @@ const ITEMS = [
   {id:'cookies', name:'עוגיות',    emoji:'🍪', max:7},
   {id:'chicken', name:'עוף מטוגן', emoji:'🍗', max:1},
   {id:'icecream',name:'גלידה',     emoji:'🍦', max:1},
+  {id:'joker',   name:"ג'וקר שבועי", emoji:'🃏', max:1, free:true},
 ];
 
 function weekStart(d=new Date()){
@@ -140,6 +124,7 @@ function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e
 function save(s){ try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){} }
 let state=load();
 
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(msg){
   const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
   clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),1600);
@@ -155,7 +140,7 @@ function render(){
   const g=document.getElementById('grid'); g.innerHTML='';
   for(const it of ITEMS){
     const used=state[it.id]||0, left=it.max-used, done=left<=0;
-    const c=document.createElement('div'); c.className='card'+(done?' done':'');
+    const c=document.createElement('div'); c.className='card'+(it.free?' wide':'')+(done?' done':'');
     let dots='';
     if(it.max>1){ dots='<div class="dots">'+Array.from({length:it.max},(_,i)=>'<span class="dot'+(i<used?' used':'')+'"></span>').join('')+'</div>'; }
     const leftTxt = done ? 'חכה לשבוע הבא ⏳' : (it.max>1 ? 'נשארו '+left+' מתוך '+it.max : 'פנוי השבוע ✓');
@@ -165,15 +150,17 @@ function render(){
         '<span class="emoji">'+it.emoji+'</span>'+
         '<div class="name">'+it.name+'</div>'+
         '<div class="left">'+leftTxt+'</div>'+dots+
+        (it.free ? '<div class="what">'+(used && state.jokerWhat ? 'השבוע: '+esc(state.jokerWhat) : 'כל שבוע משהו אחר')+'</div>' : '')+
       '</button>';
     c.querySelector('.tap').onclick=()=>{
       if(done){ toast('נגמר לשבוע הזה. חכה לשבוע הבא 💪'); return; }
+      if(it.free){ const w=prompt("מה היה הג'וקר השבוע?",''); if(w===null) return; state.jokerWhat=w.trim().slice(0,40); }
       state[it.id]=used+1; save(state); render();
       if(navigator.vibrate) navigator.vibrate(30);
       toast(left-1<=0 ? it.emoji+' בתאבון! זה היה האחרון לשבוע' : it.emoji+' בתאבון!');
     };
     c.querySelector('.undo').onclick=e=>{
-      e.stopPropagation(); state[it.id]=Math.max(0,used-1); save(state); render(); toast('בוטל');
+      e.stopPropagation(); state[it.id]=Math.max(0,used-1); if(it.free) delete state.jokerWhat; save(state); render(); toast('בוטל');
     };
     g.appendChild(c);
   }
