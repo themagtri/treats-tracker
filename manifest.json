@@ -1,0 +1,11 @@
+{
+  "name": "מכסת פינוקים",
+  "short_name": "פינוקים",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f2",
+  "theme_color": "#0f3d2e",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
