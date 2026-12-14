@@ -99,6 +99,7 @@
   .slide h2{margin:14px 0 4px;font-size:30px}
   .slide .when{font-size:18px;color:#8ff0b5;font-weight:700}
   .slide .sub{font-size:15px;opacity:.8;margin-top:8px;line-height:1.5}
+  .slist{margin-top:10px;display:flex;flex-direction:column;gap:5px;font-size:15px;color:#8ff0b5;font-weight:600}
   .slide .count{font-size:13px;opacity:.7;margin-top:14px}
   .sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:340px;margin-top:16px}
   .sumgrid div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px;font-size:15px}
@@ -201,7 +202,7 @@ const ITEMS = [
   {id:'burger',  name:'המבורגר',   emoji:'🍔', max:1},
   {id:'fries',   name:"צ'יפס",     emoji:'🍟', max:1},
   {id:'pizza',   name:'פיצה',      emoji:'🍕', max:1},
-  {id:'cookies', name:'עוגיות',    emoji:'🍪', max:7},
+  {id:'cookies', name:'עוגיות',    emoji:'🍪', max:7, one:'עוגיה'},
   {id:'chicken', name:'עוף מטוגן', emoji:'🍗', max:1},
   {id:'icecream',name:'גלידה',     emoji:'🍦', max:1},
   {id:'joker',   name:"ג'וקר שבועי", emoji:'🃏', max:1, free:true},
@@ -309,10 +310,14 @@ function openStory(){
   slides=[];
   slides.push({big:'📖', h:'השבוע שעבר', when:fmt(ws)+' – '+fmt(we),
     sub: ev.length ? ev.length+' פינוקים בשבוע. בוא נראה מה היה 👇' : 'אף פינוק כל השבוע. שבוע נקי! 🏆'});
-  ev.forEach((e,i)=>{ const it=itemOf(e.id), d=new Date(e.t);
-    slides.push({big:it.emoji, h:label(e),
-      when: e.nd ? 'השבוע (נרשם לפני שהיה תאריך)' : 'יום '+DAYS[d.getDay()]+' '+fmt(d)+' · '+hm(d),
-      sub: it.free&&e.w ? "הג'וקר של השבוע" : '', count:(i+1)+' מתוך '+ev.length}); });
+  // one slide per item: repeats (e.g. 7 cookies) become "×7" with the list of times
+  const groups=[]; ev.forEach(e=>{ let g=groups.find(x=>x.id===e.id); if(!g){ g={id:e.id,ev:[]}; groups.push(g); } g.ev.push(e); });
+  const whenOf=e=>{ const d=new Date(e.t); return e.nd ? 'השבוע (נרשם לפני שהיה תאריך)' : 'יום '+DAYS[d.getDay()]+' '+fmt(d)+' · '+hm(d); };
+  groups.forEach((g,i)=>{ const it=itemOf(g.id), n=g.ev.length, e=g.ev[0];
+    slides.push({big:it.emoji, h: n>1 ? n+' '+label(e) : (it.one||label(e)),
+      when: n>1 ? '' : whenOf(e),
+      list: n>1 ? g.ev.map(whenOf) : null,
+      sub: it.free&&e.w ? "הג'וקר של השבוע" : '', count:(i+1)+' מתוך '+groups.length}); });
   const counts={}; ev.forEach(e=>counts[e.id]=(counts[e.id]||0)+1);
   const skipped=ITEMS.filter(i=>!counts[i.id]);
   slides.push({big:'🏁', h:'סיכום השבוע',
@@ -328,11 +333,11 @@ function show(i){
   if(i>=slides.length){ closeStory(); return; }
   si=i; const s=slides[i];
   document.querySelectorAll('#bars .bar').forEach((b,j)=>{ b.className='bar'+(j<i?' full':''); });
-  const cur=document.querySelectorAll('#bars .bar')[i]; void cur.offsetWidth; cur.classList.add('run');
+  const cur=document.querySelectorAll('#bars .bar')[i]; cur.querySelector('i').style.animationDuration=(s.list?6:4)+'s'; void cur.offsetWidth; cur.classList.add('run');
   cur.querySelector('i').onanimationend=()=>show(si+1);
   document.getElementById('slide').innerHTML=
     '<div class="big">'+s.big+'</div><h2>'+esc(s.h)+'</h2>'+(s.when?'<div class="when">'+esc(s.when)+'</div>':'')+
-    (s.grid?'<div class="sumgrid">'+s.grid+'</div>':'')+(s.sub?'<div class="sub">'+esc(s.sub)+'</div>':'')+
+    (s.list?'<div class="slist">'+s.list.map(x=>'<div>'+esc(x)+'</div>').join('')+'</div>':'')+(s.grid?'<div class="sumgrid">'+s.grid+'</div>':'')+(s.sub?'<div class="sub">'+esc(s.sub)+'</div>':'')+
     (s.count?'<div class="count">'+s.count+'</div>':'');
 }
 function closeStory(){ document.getElementById('story').hidden=true; document.body.style.overflow=''; }
@@ -346,9 +351,14 @@ story.addEventListener('pointerup',()=>story.classList.remove('paused'));
 
 // ---------- calendar ----------
 let calMode='week', calRef=new Date(), selDay=null;
-function chips(ev){ return ev.length ? ev.map(e=>{ const it=itemOf(e.id), d=new Date(e.t);
-  return '<span class="chip"><span class="e">'+it.emoji+'</span>'+esc(label(e))+(e.nd?'':' <small>'+hm(d)+'</small>')+'</span>'; }).join('')
-  : '<span class="clean">יום נקי ✓</span>'; }
+function chips(ev){
+  if(!ev.length) return '<span class="clean">יום נקי ✓</span>';
+  const groups=[]; ev.forEach(e=>{ const k=e.id==='joker'?e.id+e.t:e.id; let g=groups.find(x=>x.k===k); if(!g){ g={k,ev:[]}; groups.push(g); } g.ev.push(e); });
+  return groups.map(g=>{ const e=g.ev[0], it=itemOf(e.id), n=g.ev.length;
+    const name = n>1 ? n+' '+label(e) : (it.one||label(e));
+    const times = g.ev.filter(x=>!x.nd).map(x=>hm(new Date(x.t))).join(', ');
+    return '<span class="chip"><span class="e">'+it.emoji.repeat(n)+'</span>'+esc(name)+(times?' <small>'+times+'</small>':'')+'</span>'; }).join('');
+}
 function noDateNote(a,b){ const n=inRange(a,b).filter(e=>e.nd);
   return n.length ? '<div class="nodate">בלי יום מדויק (נרשמו לפני העדכון): '+n.map(e=>itemOf(e.id).emoji).join(' ')+'</div>' : ''; }
 function renderCal(){
