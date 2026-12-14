@@ -69,6 +69,75 @@
     background:#15231c;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;
     opacity:0;transition:.25s;pointer-events:none}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* tabs + story button */
+  .tabs{display:flex;gap:6px;margin:14px 0 0;background:#e4ebe6;padding:4px;border-radius:14px}
+  .tabs button{all:unset;flex:1;text-align:center;padding:9px 0;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer}
+  .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  .storybtn{all:unset;display:flex;align-items:center;gap:10px;margin:12px 0 0;width:100%;box-sizing:border-box;
+    background:linear-gradient(90deg,#0f3d2e,#1f9d57);color:#fff;border-radius:16px;padding:12px 14px;cursor:pointer;font-weight:700}
+  .storybtn .ring{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;
+    background:#0f3d2e;box-shadow:0 0 0 2px #8ff0b5}
+  .storybtn small{display:block;font-weight:500;opacity:.85;font-size:12px}
+  [hidden]{display:none!important}
+
+  /* story */
+  .story{position:fixed;inset:0;z-index:50;background:#0b1712;color:#fff;display:flex;flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px 24px;user-select:none}
+  .bars{display:flex;gap:4px;direction:rtl}
+  .bar{flex:1;height:3px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:#fff}
+  .bar.full i{width:100%}
+  .bar.run i{animation:fill 4s linear forwards}
+  .story.paused .bar.run i{animation-play-state:paused}
+  @keyframes fill{to{width:100%}}
+  .shead{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;opacity:.85}
+  .sclose{all:unset;font-size:26px;line-height:1;padding:4px 8px;cursor:pointer}
+  .slide{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 10px}
+  .slide .big{font-size:120px;line-height:1.1;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4));animation:pop .45s ease}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+  .slide h2{margin:14px 0 4px;font-size:30px}
+  .slide .when{font-size:18px;color:#8ff0b5;font-weight:700}
+  .slide .sub{font-size:15px;opacity:.8;margin-top:8px;line-height:1.5}
+  .slide .count{font-size:13px;opacity:.7;margin-top:14px}
+  .sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:340px;margin-top:16px}
+  .sumgrid div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px;font-size:15px}
+  .sumgrid div.zero{opacity:.45}
+  .taps{position:fixed;inset:70px 0 0 0;display:flex;direction:ltr}
+  .taps div{flex:1}
+
+  /* calendar */
+  .calbar{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px;gap:8px}
+  .seg{display:flex;background:#e4ebe6;border-radius:10px;padding:3px}
+  .seg button{all:unset;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+  .seg button.on{background:#fff;color:var(--ink)}
+  .nav{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px}
+  .nav button{all:unset;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#fff;
+    border:1px solid var(--ring);cursor:pointer;font-size:16px}
+  .wlist{display:flex;flex-direction:column;gap:8px}
+  .wday{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:10px 12px;border:1px solid var(--ring)}
+  .wday.today{border:2px solid var(--green)}
+  .wday .dn{width:54px;flex:none}
+  .wday .dn b{display:block;font-size:15px}
+  .wday .dn span{font-size:12px;color:var(--muted)}
+  .wday .eats{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .chip{display:inline-flex;align-items:center;gap:4px;background:var(--green-soft);border-radius:999px;padding:3px 9px 3px 7px;font-size:13px}
+  .chip .e{font-size:20px}
+  .chip small{color:var(--muted)}
+  .clean{color:var(--done);font-size:13px}
+  .mhead,.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .mhead div{text-align:center;font-size:12px;color:var(--muted);font-weight:700;padding-bottom:2px}
+  .mcell{all:unset;box-sizing:border-box;min-height:62px;background:#fff;border-radius:10px;border:1px solid var(--ring);
+    padding:4px 3px;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+  .mcell.out{opacity:.35}
+  .mcell.today{border:2px solid var(--green)}
+  .mcell.sel{background:var(--green-soft)}
+  .mcell .d{font-size:12px;font-weight:700;color:var(--muted)}
+  .mcell .es{font-size:17px;line-height:1.15;text-align:center;word-break:break-all}
+  .mcell .more{font-size:10px;color:var(--muted)}
+  .daydetail{margin-top:12px;background:#fff;border-radius:14px;padding:12px;border:1px solid var(--ring);min-height:48px}
+  .daydetail h3{margin:0 0 8px;font-size:15px}
+  .nodate{margin-top:10px;font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -84,12 +153,30 @@
     <a class="credit" href="https://unsplash.com/photos/mWPdKMZPEpU" target="_blank" rel="noopener">צילום: Nathanaël Desmeules / Unsplash</a>
   </header>
 
-  <div class="week">
-    <span id="weekLabel"></span>
-    <span class="pill" id="resetLabel"></span>
-  </div>
+  <nav class="tabs">
+    <button id="tabHome" class="on">🍽️ המכסה</button>
+    <button id="tabCal">📅 לוח שנה</button>
+  </nav>
 
-  <main class="grid" id="grid"></main>
+  <section id="homeView">
+    <button class="storybtn" id="storyBtn">
+      <span class="ring">📖</span>
+      <span>תקציר השבוע שעבר<small id="storySub"></small></span>
+    </button>
+    <div class="week">
+      <span id="weekLabel"></span>
+      <span class="pill" id="resetLabel"></span>
+    </div>
+    <main class="grid" id="grid"></main>
+  </section>
+
+  <section id="calView" hidden>
+    <div class="calbar">
+      <div class="seg"><button id="segW" class="on">שבוע</button><button id="segM">חודש</button></div>
+      <div class="nav"><button id="calPrev" aria-label="הקודם">›</button><span id="calTitle"></span><button id="calNext" aria-label="הבא">‹</button></div>
+    </div>
+    <div id="calBody"></div>
+  </section>
 
   <section class="goal">
     <h2>🎯 למה זה שווה את זה</h2>
@@ -102,6 +189,12 @@
   <div class="foot">המכסה מתאפסת כל יום שני בבוקר · נשמר בטלפון</div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="story" id="story" hidden>
+  <div class="bars" id="bars"></div>
+  <div class="shead"><span id="sTitle"></span><button class="sclose" id="sClose" aria-label="סגירה">✕</button></div>
+  <div class="slide" id="slide"></div>
+  <div class="taps"><div id="tapL"></div><div id="tapR"></div></div>
+</div>
 
 <script>
 const ITEMS = [
@@ -122,6 +215,30 @@ function weekStart(d=new Date()){
 }
 const fmt=d=>d.getDate()+'.'+(d.getMonth()+1);
 const KEY='treats-'+weekStart().toISOString().slice(0,10);
+
+// ---- eat log: every tap is saved with its date and time ----
+const LOGKEY='treats-log';
+const DAY=86400000;
+function loadLog(){ try{ return JSON.parse(localStorage.getItem(LOGKEY))||[]; }catch(e){ return []; } }
+function saveLog(l){ try{ localStorage.setItem(LOGKEY,JSON.stringify(l)); }catch(e){} }
+let log=loadLog();
+const itemOf=id=>ITEMS.find(i=>i.id===id)||{name:id,emoji:'❓'};
+
+// Taps from before the log existed only had weekly counts: keep them, marked "no date".
+(function migrate(){
+  let changed=false;
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i), m=/^treats-(\d{4}-\d{2}-\d{2})$/.exec(k||'');
+    if(!m) continue;
+    let st; try{ st=JSON.parse(localStorage.getItem(k))||{}; }catch(e){ continue; }
+    const ws=weekStart(new Date(new Date(m[1]+'T12:00').getTime()+DAY)).getTime(), we=ws+7*DAY;
+    for(const it of ITEMS){
+      const n=st[it.id]||0, have=log.filter(e=>e.id===it.id&&e.t>=ws&&e.t<we).length;
+      for(let j=have;j<n;j++){ const e={id:it.id,t:ws+12*3600000,nd:1}; if(it.free&&st.jokerWhat) e.w=st.jokerWhat; log.push(e); changed=true; }
+    }
+  }
+  if(changed){ log.sort((a,b)=>a.t-b.t); saveLog(log); }
+})();
 
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
 function save(s){ try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){} }
@@ -157,19 +274,126 @@ function render(){
       '</button>';
     c.querySelector('.tap').onclick=()=>{
       if(done){ toast('נגמר לשבוע הזה. חכה לשבוע הבא 💪'); return; }
-      if(it.free){ const w=prompt("מה היה הג'וקר השבוע?",''); if(w===null) return; state.jokerWhat=w.trim().slice(0,40); }
-      state[it.id]=used+1; save(state); render();
+      const entry={id:it.id,t:Date.now()};
+      if(it.free){ const w=prompt("מה היה הג'וקר השבוע?",''); if(w===null) return; state.jokerWhat=w.trim().slice(0,40); entry.w=state.jokerWhat; }
+      state[it.id]=used+1; save(state); log.push(entry); saveLog(log); render();
       if(navigator.vibrate) navigator.vibrate(30);
       toast(left-1<=0 ? it.emoji+' בתאבון! זה היה האחרון לשבוע' : it.emoji+' בתאבון!');
     };
     c.querySelector('.undo').onclick=e=>{
-      e.stopPropagation(); state[it.id]=Math.max(0,used-1); if(it.free) delete state.jokerWhat; save(state); render(); toast('בוטל');
+      e.stopPropagation(); state[it.id]=Math.max(0,used-1); if(it.free) delete state.jokerWhat; save(state);
+      const ws=weekStart().getTime(); let idx=-1;
+      log.forEach((x,i)=>{ if(x.id===it.id&&x.t>=ws&&(idx<0||x.t>=log[idx].t)) idx=i; });
+      if(idx>=0){ log.splice(idx,1); saveLog(log); }
+      render(); toast('בוטל');
     };
     g.appendChild(c);
   }
 }
-render();
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden) location.reload(); });
+const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const DSHORT=['ב׳','ג׳','ד׳','ה׳','ו׳','ש׳','א׳']; // Monday first
+const MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const hm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+const inRange=(a,b)=>log.filter(e=>e.t>=a&&e.t<b).sort((x,y)=>x.t-y.t);
+const label=e=>{ const it=itemOf(e.id); return it.free&&e.w ? e.w : it.name; };
+
+// ---------- story: last week ----------
+function lastWeek(){ const ws=weekStart(); ws.setDate(ws.getDate()-7); return [ws.getTime(), ws.getTime()+7*DAY]; }
+function storySub(){
+  const [a,b]=lastWeek(), n=inRange(a,b).length, ws=new Date(a), we=new Date(b-DAY);
+  document.getElementById('storySub').textContent=fmt(ws)+' – '+fmt(we)+' · '+(n? n+' פינוקים' : 'שבוע נקי');
+}
+let slides=[], si=0;
+function openStory(){
+  const [a,b]=lastWeek(), ev=inRange(a,b), ws=new Date(a), we=new Date(b-DAY);
+  slides=[];
+  slides.push({big:'📖', h:'השבוע שעבר', when:fmt(ws)+' – '+fmt(we),
+    sub: ev.length ? ev.length+' פינוקים בשבוע. בוא נראה מה היה 👇' : 'אף פינוק כל השבוע. שבוע נקי! 🏆'});
+  ev.forEach((e,i)=>{ const it=itemOf(e.id), d=new Date(e.t);
+    slides.push({big:it.emoji, h:label(e),
+      when: e.nd ? 'השבוע (נרשם לפני שהיה תאריך)' : 'יום '+DAYS[d.getDay()]+' '+fmt(d)+' · '+hm(d),
+      sub: it.free&&e.w ? "הג'וקר של השבוע" : '', count:(i+1)+' מתוך '+ev.length}); });
+  const counts={}; ev.forEach(e=>counts[e.id]=(counts[e.id]||0)+1);
+  const skipped=ITEMS.filter(i=>!counts[i.id]);
+  slides.push({big:'🏁', h:'סיכום השבוע',
+    grid: ITEMS.map(i=>'<div class="'+(counts[i.id]?'':'zero')+'">'+i.emoji+' '+(counts[i.id]||0)+'/'+i.max+'</div>').join(''),
+    sub: skipped.length ? 'לא נגעת ב: '+skipped.map(i=>i.emoji).join(' ')+' 💪' : 'ניצלת את כל המכסה. השבוע מתחילים מחדש'});
+  document.getElementById('bars').innerHTML=slides.map(()=>'<div class="bar"><i></i></div>').join('');
+  document.getElementById('sTitle').textContent='תקציר '+fmt(ws)+' – '+fmt(we);
+  document.getElementById('story').hidden=false; document.body.style.overflow='hidden';
+  show(0);
+}
+function show(i){
+  if(i<0) i=0;
+  if(i>=slides.length){ closeStory(); return; }
+  si=i; const s=slides[i];
+  document.querySelectorAll('#bars .bar').forEach((b,j)=>{ b.className='bar'+(j<i?' full':''); });
+  const cur=document.querySelectorAll('#bars .bar')[i]; void cur.offsetWidth; cur.classList.add('run');
+  cur.querySelector('i').onanimationend=()=>show(si+1);
+  document.getElementById('slide').innerHTML=
+    '<div class="big">'+s.big+'</div><h2>'+esc(s.h)+'</h2>'+(s.when?'<div class="when">'+esc(s.when)+'</div>':'')+
+    (s.grid?'<div class="sumgrid">'+s.grid+'</div>':'')+(s.sub?'<div class="sub">'+esc(s.sub)+'</div>':'')+
+    (s.count?'<div class="count">'+s.count+'</div>':'');
+}
+function closeStory(){ document.getElementById('story').hidden=true; document.body.style.overflow=''; }
+document.getElementById('storyBtn').onclick=openStory;
+document.getElementById('sClose').onclick=closeStory;
+document.getElementById('tapL').onclick=()=>show(si+1);   // left = next (RTL)
+document.getElementById('tapR').onclick=()=>show(si-1);   // right = back
+const story=document.getElementById('story');
+story.addEventListener('pointerdown',()=>story.classList.add('paused'));
+story.addEventListener('pointerup',()=>story.classList.remove('paused'));
+
+// ---------- calendar ----------
+let calMode='week', calRef=new Date(), selDay=null;
+function chips(ev){ return ev.length ? ev.map(e=>{ const it=itemOf(e.id), d=new Date(e.t);
+  return '<span class="chip"><span class="e">'+it.emoji+'</span>'+esc(label(e))+(e.nd?'':' <small>'+hm(d)+'</small>')+'</span>'; }).join('')
+  : '<span class="clean">יום נקי ✓</span>'; }
+function noDateNote(a,b){ const n=inRange(a,b).filter(e=>e.nd);
+  return n.length ? '<div class="nodate">בלי יום מדויק (נרשמו לפני העדכון): '+n.map(e=>itemOf(e.id).emoji).join(' ')+'</div>' : ''; }
+function renderCal(){
+  const body=document.getElementById('calBody'), today=new Date(); today.setHours(0,0,0,0);
+  if(calMode==='week'){
+    const ws=weekStart(calRef), we=new Date(ws.getTime()+6*DAY);
+    document.getElementById('calTitle').innerHTML='<bdi dir="ltr">'+fmt(ws)+' – '+fmt(we)+'</bdi>';
+    let h='<div class="wlist">';
+    for(let i=0;i<7;i++){ const d=new Date(ws); d.setDate(ws.getDate()+i); const a=d.getTime();
+      const ev=inRange(a,a+DAY).filter(e=>!e.nd);
+      h+='<div class="wday'+(a===today.getTime()?' today':'')+'"><div class="dn"><b>'+DAYS[d.getDay()]+'</b><span>'+fmt(d)+'</span></div><div class="eats">'+(d>today?'':chips(ev))+'</div></div>'; }
+    body.innerHTML=h+'</div>'+noDateNote(ws.getTime(),ws.getTime()+7*DAY);
+  } else {
+    const y=calRef.getFullYear(), m=calRef.getMonth(), first=new Date(y,m,1), gs=weekStart(first);
+    document.getElementById('calTitle').textContent=MONTHS[m]+' '+y;
+    let h='<div class="mhead">'+DSHORT.map(x=>'<div>'+x+'</div>').join('')+'</div><div class="mgrid">';
+    const last=new Date(y,m+1,0); let d=new Date(gs);
+    while(d<=last || (d.getDay()+6)%7!==0){ const a=d.getTime(), ev=inRange(a,a+DAY).filter(e=>!e.nd);
+      const em=ev.slice(0,3).map(e=>itemOf(e.id).emoji).join('');
+      h+='<button class="mcell'+(d.getMonth()!==m?' out':'')+(a===today.getTime()?' today':'')+(selDay===a?' sel':'')+'" data-t="'+a+'">'+
+        '<span class="d">'+d.getDate()+'</span><span class="es">'+em+'</span>'+(ev.length>3?'<span class="more">+'+(ev.length-3)+'</span>':'')+'</button>';
+      d.setDate(d.getDate()+1); }
+    h+='</div>';
+    if(selDay!==null){ const sd=new Date(selDay);
+      h+='<div class="daydetail"><h3>יום '+DAYS[sd.getDay()]+' '+fmt(sd)+'</h3>'+chips(inRange(selDay,selDay+DAY).filter(e=>!e.nd))+'</div>'; }
+    else h+='<div class="daydetail" style="color:var(--muted);font-size:13px">לחץ על יום כדי לראות מה נאכל ומתי</div>';
+    body.innerHTML=h+noDateNote(new Date(y,m,1).getTime(),new Date(y,m+1,1).getTime());
+    body.querySelectorAll('.mcell').forEach(c=>c.onclick=()=>{ selDay=+c.dataset.t; renderCal(); });
+  }
+}
+function setTab(cal){
+  document.getElementById('homeView').hidden=cal; document.getElementById('calView').hidden=!cal;
+  document.getElementById('tabHome').classList.toggle('on',!cal); document.getElementById('tabCal').classList.toggle('on',cal);
+  if(cal) renderCal(); history.replaceState(null,'',cal?'#cal':'#');
+}
+document.getElementById('tabHome').onclick=()=>setTab(false);
+document.getElementById('tabCal').onclick=()=>setTab(true);
+document.getElementById('segW').onclick=()=>{ calMode='week'; segW.classList.add('on'); segM.classList.remove('on'); renderCal(); };
+document.getElementById('segM').onclick=()=>{ calMode='month'; segM.classList.add('on'); segW.classList.remove('on'); renderCal(); };
+function step(dir){ if(calMode==='week') calRef=new Date(calRef.getTime()+dir*7*DAY); else calRef=new Date(calRef.getFullYear(),calRef.getMonth()+dir,1); selDay=null; renderCal(); }
+document.getElementById('calPrev').onclick=()=>step(-1);
+document.getElementById('calNext').onclick=()=>step(1);
+
+render(); storySub(); if(location.hash==='#cal') setTab(true);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden && document.getElementById('story').hidden) location.reload(); });
 </script>
 </body>
 </html>
