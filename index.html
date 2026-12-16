@@ -42,6 +42,7 @@
     transition:filter .35s, opacity .35s, transform .1s, border-color .35s;user-select:none}
   .card:active{transform:scale(.97)}
   .tap{all:unset;display:block;width:100%;cursor:pointer}
+  .ei{display:inline-block;line-height:0;vertical-align:-0.12em}.ei svg{display:inline-block}
   .emoji{font-size:56px;line-height:1.1;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}
   .name{font-weight:800;font-size:17px;margin-top:6px}
   .left{font-size:13px;color:var(--green);font-weight:700;margin-top:4px;min-height:18px}
@@ -205,7 +206,7 @@ const ITEMS = [
   {id:'cookies', name:'עוגיות',    emoji:'🍪', max:7, one:'עוגיה'},
   {id:'chicken', name:'עוף מטוגן', emoji:'🍗', max:1},
   {id:'icecream',name:'גלידה',     emoji:'🍦', max:1},
-  {id:'protein', name:'משקאות חלבון', emoji:'🥤', max:3, one:'משקה חלבון'},
+  {id:'protein', name:'משקאות חלבון', emoji:'🥛', svg:'<svg viewBox="0 0 64 64" width="1em" height="1em" aria-hidden="true"><rect x="23" y="1.5" width="18" height="9" rx="3" fill="#1f6fd6"/><path d="M26.5 3.5v5M30 3.5v5M33.5 3.5v5M37 3.5v5" stroke="#174f9c" stroke-width="1.4"/><rect x="25.5" y="10" width="13" height="4" fill="#e3eaf3"/><path d="M25.5 14c0 4-11 5-11 13v30q0 5.5 5.5 5.5h24q5.5 0 5.5-5.5V27c0-8-11-9-11-13z" fill="#fbfcfe" stroke="#b9c6d4" stroke-width="1.6"/><rect x="15.3" y="30" width="33.4" height="23" fill="#ff7a1a"/><rect x="15.3" y="30" width="33.4" height="4.5" fill="#13a05a"/><rect x="15.3" y="48.5" width="33.4" height="4.5" fill="#e2231a"/><text x="32" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="11" fill="#fff">PRO</text><rect x="18.5" y="20" width="3.5" height="38" rx="1.75" fill="#fff" opacity=".85"/></svg>', max:3, one:'משקה חלבון'},
   {id:'joker',   name:"ג'וקר שבועי", emoji:'🃏', max:1, free:true},
 ];
 
@@ -225,6 +226,7 @@ function loadLog(){ try{ return JSON.parse(localStorage.getItem(LOGKEY))||[]; }c
 function saveLog(l){ try{ localStorage.setItem(LOGKEY,JSON.stringify(l)); }catch(e){} }
 let log=loadLog();
 const itemOf=id=>ITEMS.find(i=>i.id===id)||{name:id,emoji:'❓'};
+const ico=it=>it.svg?'<span class="ei">'+it.svg+'</span>':it.emoji; // HTML icon: drawn SVG if the item has one
 
 // Taps from before the log existed only had weekly counts: keep them, marked "no date".
 (function migrate(){
@@ -269,7 +271,7 @@ function render(){
     c.innerHTML=
       '<button class="undo" '+(used?'':'hidden')+' aria-label="ביטול">↩︎ ביטול</button>'+
       '<button class="tap" aria-label="אכלתי '+it.name+'">'+
-        '<span class="emoji">'+it.emoji+'</span>'+
+        '<span class="emoji">'+ico(it)+'</span>'+
         '<div class="name">'+it.name+'</div>'+
         '<div class="left">'+leftTxt+'</div>'+dots+
         (it.free ? '<div class="what">'+(used && state.jokerWhat ? 'השבוע: '+esc(state.jokerWhat) : 'כל שבוע משהו אחר')+'</div>' : '')+
@@ -315,14 +317,14 @@ function openStory(){
   const groups=[]; ev.forEach(e=>{ let g=groups.find(x=>x.id===e.id); if(!g){ g={id:e.id,ev:[]}; groups.push(g); } g.ev.push(e); });
   const whenOf=e=>{ const d=new Date(e.t); return e.nd ? 'השבוע (נרשם לפני שהיה תאריך)' : 'יום '+DAYS[d.getDay()]+' '+fmt(d)+' · '+hm(d); };
   groups.forEach((g,i)=>{ const it=itemOf(g.id), n=g.ev.length, e=g.ev[0];
-    slides.push({big:it.emoji, h: n>1 ? n+' '+label(e) : (it.one||label(e)),
+    slides.push({big:ico(it), h: n>1 ? n+' '+label(e) : (it.one||label(e)),
       when: n>1 ? '' : whenOf(e),
       list: n>1 ? g.ev.map(whenOf) : null,
       sub: it.free&&e.w ? "הג'וקר של השבוע" : '', count:(i+1)+' מתוך '+groups.length}); });
   const counts={}; ev.forEach(e=>counts[e.id]=(counts[e.id]||0)+1);
   const skipped=ITEMS.filter(i=>!counts[i.id]);
   slides.push({big:'🏁', h:'סיכום השבוע',
-    grid: ITEMS.map(i=>'<div class="'+(counts[i.id]?'':'zero')+'">'+i.emoji+' '+(counts[i.id]||0)+'/'+i.max+'</div>').join(''),
+    grid: ITEMS.map(i=>'<div class="'+(counts[i.id]?'':'zero')+'">'+ico(i)+' '+(counts[i.id]||0)+'/'+i.max+'</div>').join(''),
     sub: skipped.length ? 'לא נגעת ב: '+skipped.map(i=>i.emoji).join(' ')+' 💪' : 'ניצלת את כל המכסה. השבוע מתחילים מחדש'});
   document.getElementById('bars').innerHTML=slides.map(()=>'<div class="bar"><i></i></div>').join('');
   document.getElementById('sTitle').textContent='תקציר '+fmt(ws)+' – '+fmt(we);
@@ -358,10 +360,10 @@ function chips(ev){
   return groups.map(g=>{ const e=g.ev[0], it=itemOf(e.id), n=g.ev.length;
     const name = n>1 ? n+' '+label(e) : (it.one||label(e));
     const times = g.ev.filter(x=>!x.nd).map(x=>hm(new Date(x.t))).join(', ');
-    return '<span class="chip"><span class="e">'+it.emoji.repeat(n)+'</span>'+esc(name)+(times?' <small>'+times+'</small>':'')+'</span>'; }).join('');
+    return '<span class="chip"><span class="e">'+ico(it).repeat(n)+'</span>'+esc(name)+(times?' <small>'+times+'</small>':'')+'</span>'; }).join('');
 }
 function noDateNote(a,b){ const n=inRange(a,b).filter(e=>e.nd);
-  return n.length ? '<div class="nodate">בלי יום מדויק (נרשמו לפני העדכון): '+n.map(e=>itemOf(e.id).emoji).join(' ')+'</div>' : ''; }
+  return n.length ? '<div class="nodate">בלי יום מדויק (נרשמו לפני העדכון): '+n.map(e=>ico(itemOf(e.id))).join(' ')+'</div>' : ''; }
 function renderCal(){
   const body=document.getElementById('calBody'), today=new Date(); today.setHours(0,0,0,0);
   if(calMode==='week'){
